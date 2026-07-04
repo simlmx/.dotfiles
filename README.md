@@ -26,4 +26,9 @@ local overrides (untracked)
 ===========================
 
 - `~/.zshrc.local` — sourced at the end of `.zshrc`
-- `~/.gitconfig.local` — included by `.gitconfig`
+- `~/.gitconfig.local` — included by `.gitconfig`. **Required** on each machine:
+  git refuses to commit until it exists (`user.useConfigOnly`), e.g.
+
+      [user]
+          email = simon@example.com
+          signingkey = ~/.ssh/id_ed25519.pub

@@ -1,7 +1,8 @@
 [user]
     name = Simon Lemieux
-    email = simon@reliant.ai
-    signingkey = ~/.ssh/id_ed25519.pub
+    # email and signingkey are machine-specific: set them in ~/.gitconfig.local.
+    # useConfigOnly makes git error out instead of guessing an identity.
+    useConfigOnly = true
 [core]
     excludesFile = ~/.gitignore_global
 [alias]
@@ -27,6 +28,9 @@
     gpgsign = true
 [gpg]
     format = ssh
-# machine-specific overrides (e.g. a different signing key or email)
+# push over ssh even when a repo was cloned via https
+[url "git@github.com:"]
+    pushInsteadOf = https://github.com/
+# machine-specific: email, signingkey, plus any overrides (included last, so it wins)
 [include]
     path = ~/.gitconfig.local

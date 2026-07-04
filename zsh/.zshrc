@@ -26,6 +26,8 @@ autoload -Uz compinit
 zstyle ':completion:*' menu select
 # case-insensitive matching
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+# offer dotfiles on TAB (globdots only during completion, not shell-wide)
+_comp_options+=(globdots)
 
 # --- vi mode ---
 bindkey -v
@@ -45,6 +47,10 @@ else
 fi
 alias grep='grep --color=auto --exclude="*~"'
 alias grepy='grep -r --include="*.py"'
+if command -v nvim > /dev/null; then
+    alias vi=nvim
+    alias vim=nvim
+fi
 
 # --- misc ---
 export EDITOR=nvim

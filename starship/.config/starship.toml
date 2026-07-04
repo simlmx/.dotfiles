@@ -5,6 +5,8 @@ format = """
 $python$git_branch$git_status$username$hostname$directory
 $character"""
 
+add_newline = false
+
 [python]
 # only show the venv, not the python version
 format = '[(\($virtualenv\) )]($style)'
@@ -34,5 +36,5 @@ truncation_length = 8
 truncate_to_repo = false
 
 [character]
-success_symbol = "[❯](bold green)"
-error_symbol = "[❯](bold red)"
+success_symbol = "[:<](bold green)"
+error_symbol = "[:<](bold red)"
