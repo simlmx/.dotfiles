@@ -1,39 +1,30 @@
-# Starship prompt — https://starship.rs/config/
-# Layout mirrors the old bash prompt: (venv) branch user@host:path ⏎ ❯
-
-format = """
-$python$git_branch$git_status$username$hostname$directory
-$character"""
-
 add_newline = false
 
-[python]
-# only show the venv, not the python version
-format = '[(\($virtualenv\) )]($style)'
-style = "white"
-
-[git_branch]
-format = "[$branch]($style) "
-style = "bold purple"
-
-[git_status]
-format = '([$all_status$ahead_behind]($style) )'
-style = "bold red"
+[directory]
+truncation_length = 6
+truncate_to_repo = false
+truncation_symbol = '…'
+style = 'bold cyan'
+before_repo_root_style = 'cyan'
+repo_root_style = 'bold cyan'
 
 [username]
-show_always = true
-format = "[$user]($style)@"
-style_user = "yellow"
+format = '[$user]($style) @ '
 
 [hostname]
-ssh_only = false
-format = "[$hostname]($style):"
-style = "green"
+format = '[$hostname]($style):'
 
-[directory]
-style = "blue"
-truncation_length = 8
-truncate_to_repo = false
+[git_branch]
+format = ' [$symbol$branch(:$remote_branch)]($style) '
+
+[package]
+disabled = true
+
+[nodejs]
+disabled = true
+
+[gcloud]
+disabled = true
 
 [character]
 success_symbol = "[:<](bold green)"
