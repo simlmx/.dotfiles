@@ -1,0 +1,57 @@
+# ~/.zshrc: interactive shells.
+
+# --- history ---
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=100000
+SAVEHIST=100000
+setopt inc_append_history    # write commands as they run, not on shell exit
+setopt hist_ignore_dups      # don't record a command run twice in a row
+setopt hist_ignore_space     # don't record commands starting with a space
+setopt hist_reduce_blanks
+
+# --- completion ---
+if [ -n "$HOMEBREW_PREFIX" ]; then
+    fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
+fi
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select
+# case-insensitive matching
+zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
+
+# --- vi mode ---
+bindkey -v
+export KEYTIMEOUT=1  # snappier <esc>
+
+# --- prompt ---
+command -v starship > /dev/null && eval "$(starship init zsh)"
+
+# --- fzf (ctrl-r history, ctrl-t files, alt-c cd) ---
+command -v fzf > /dev/null && source <(fzf --zsh)
+
+# --- aliases ---
+if [[ "$(uname)" == "Darwin" ]]; then
+    alias ls='ls -G'
+else
+    alias ls='ls --color=auto'
+fi
+alias grep='grep --color=auto --exclude="*~"'
+alias grepy='grep -r --include="*.py"'
+
+# --- misc ---
+export EDITOR=nvim
+export VISUAL=nvim
+export GPG_TTY=$(tty)
+
+# --- machine-local customizations ---
+[ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
+
+# --- plugins (brew on macOS, pacman on Arch) ---
+# NB: syntax-highlighting wants to be sourced last
+for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
+    for dir in "$HOMEBREW_PREFIX/share" /usr/share/zsh/plugins; do
+        if [ -f "$dir/$plugin/$plugin.zsh" ]; then
+            source "$dir/$plugin/$plugin.zsh"
+            break
+        fi
+    done
+done

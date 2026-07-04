@@ -1,18 +1,29 @@
 dotfiles
 ========
 
-My dot files!
+Managed with [GNU Stow](https://www.gnu.org/software/stow/); each top-level
+directory mirrors `$HOME`. For macOS and Arch Linux. Neovim config lives in
+its own repo.
 
-installation
-============
+install
+=======
 
-    # cloning
-    cd ~
+    # macOS
+    brew install stow starship fzf zsh-autosuggestions zsh-syntax-highlighting
+
+    # Arch
+    sudo pacman -S stow starship fzf zsh-autosuggestions zsh-syntax-highlighting
+    chsh -s /usr/bin/zsh
+
     git clone git@github.com:simlmx/.dotfiles.git
     cd .dotfiles
-    git submodule update --init --recursive
-    
-    # proper install (note this assumes `python` is actually python 2!)
-    ./install_dotfiles all
+    stow zsh git tmux starship
 
-    # Don't forget to update the .gitconfig file, it contains placeholders
+Stow won't overwrite existing files — move them aside first
+(e.g. `mv ~/.zshrc ~/.zshrc.bak`).
+
+local overrides (untracked)
+===========================
+
+- `~/.zshrc.local` — sourced at the end of `.zshrc`
+- `~/.gitconfig.local` — included by `.gitconfig`

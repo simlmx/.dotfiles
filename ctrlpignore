@@ -1,8 +1,0 @@
-.*~
-.*\.swp
-.*\.swo
-.*\.pyc
-node_modules/
-ve/
-/.venv
-/venv

@@ -1,0 +1,32 @@
+[user]
+    name = Simon Lemieux
+    email = simon@reliant.ai
+    signingkey = ~/.ssh/id_ed25519.pub
+[core]
+    excludesFile = ~/.gitignore_global
+[alias]
+    st = status
+    graph = log --graph --pretty=format:'%Cred%h%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset%C(yellow)%d' --abbrev-commit --date=relative
+    fr = !git fetch && git rebase
+    rs = restore --staged
+    can = commit --amend --no-edit
+    bh = !git branch | head
+    co = checkout
+[color]
+    ui = auto
+[push]
+    default = current
+    autoSetupRemote = true
+[rerere]
+    enabled = true
+[branch]
+    sort = -committerdate
+[merge]
+    conflictstyle = zdiff3
+[commit]
+    gpgsign = true
+[gpg]
+    format = ssh
+# machine-specific overrides (e.g. a different signing key or email)
+[include]
+    path = ~/.gitconfig.local
