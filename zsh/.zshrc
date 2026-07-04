@@ -13,7 +13,16 @@ setopt hist_reduce_blanks
 if [ -n "$HOMEBREW_PREFIX" ]; then
     fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
 fi
-autoload -Uz compinit && compinit
+autoload -Uz compinit
+() {
+    setopt local_options extended_glob
+    # dump fresher than 24h: trust it, skip the slow compaudit (-C)
+    if [[ -n $HOME/.zcompdump(#qN.mh-24) ]]; then
+        compinit -C
+    else
+        compinit
+    fi
+}
 zstyle ':completion:*' menu select
 # case-insensitive matching
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
