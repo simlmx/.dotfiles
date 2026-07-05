@@ -60,6 +60,11 @@ export GPG_TTY=$(tty)
 # --- machine-local customizations ---
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
 
+# --- fnm (fast Node version manager; reads .nvmrc / .node-version) ---
+if command -v fnm >/dev/null; then
+    eval "$(fnm env --use-on-cd)"
+fi
+
 # --- plugins (brew on macOS, pacman on Arch) ---
 # NB: syntax-highlighting wants to be sourced last
 for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
