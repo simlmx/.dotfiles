@@ -11,8 +11,10 @@ if [ -d /opt/homebrew/bin ]; then
 fi
 
 # Personal bins. typeset -U dedupes PATH entries.
+# PNPM_HOME is also read by pnpm itself to locate the global bin dir.
+export PNPM_HOME="$HOME/.local/share/pnpm"
 typeset -U path
-path=("$HOME/.local/bin" "$HOME/bin" $path)
+path=("$HOME/.local/bin" "$HOME/bin" "$PNPM_HOME" $path)
 
 # pyenv. Static equivalent of `eval "$(pyenv init --path)"`, which costs ~140ms.
 if [ -d "$HOME/.pyenv" ]; then
