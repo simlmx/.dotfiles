@@ -9,7 +9,7 @@ before_repo_root_style = 'cyan'
 repo_root_style = 'bold cyan'
 
 [username]
-format = '[$user]($style) @ '
+format = '[$user]($style)@'
 
 [hostname]
 format = '[$hostname]($style):'
@@ -21,6 +21,9 @@ format = ' [$symbol$branch(:$remote_branch)]($style) '
 disabled = true
 
 [nodejs]
+disabled = true
+
+[python]
 disabled = true
 
 [gcloud]
