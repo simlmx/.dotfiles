@@ -32,6 +32,8 @@ _comp_options+=(globdots)
 # --- vi mode ---
 bindkey -v
 export KEYTIMEOUT=1  # snappier <esc>
+bindkey -M viins '^H' backward-delete-char
+bindkey -M viins '^?' backward-delete-char
 
 # --- prompt ---
 command -v starship > /dev/null && eval "$(starship init zsh)"
