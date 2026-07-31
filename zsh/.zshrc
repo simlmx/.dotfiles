@@ -23,7 +23,7 @@ autoload -Uz compinit
         compinit
     fi
 }
-zstyle ':completion:*' menu select
+zstyle ':completion:*' menu no
 # case-insensitive matching
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 # offer dotfiles on TAB (globdots only during completion, not shell-wide)
