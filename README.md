@@ -2,22 +2,17 @@ dotfiles
 ========
 
 Managed with [GNU Stow](https://www.gnu.org/software/stow/); each top-level
-directory mirrors `$HOME`. For macOS and Arch Linux. Neovim config lives in
-its own repo.
+directory is a package mirroring `$HOME`. For macOS, Arch and Debian
+(packages from Homebrew on macOS/Debian, pacman on Arch).
 
 install
 =======
 
-    # macOS
-    brew install stow starship fzf zsh-autosuggestions zsh-syntax-highlighting
+    git clone https://github.com/simlmx/.dotfiles ~/repos/.dotfiles
+    ~/repos/.dotfiles/install.sh
 
-    # Arch
-    sudo pacman -S stow starship fzf zsh-autosuggestions zsh-syntax-highlighting
-    chsh -s /usr/bin/zsh
-
-    git clone git@github.com:simlmx/.dotfiles.git
-    cd .dotfiles
-    stow zsh git tmux starship
+`install.sh` installs `Brewfile` / `pacman.txt` and stows every package. It is
+safe to re-run; `install.sh link` only does the stowing.
 
 Stow won't overwrite existing files — move them aside first
 (e.g. `mv ~/.zshrc ~/.zshrc.bak`).
@@ -25,9 +20,10 @@ Stow won't overwrite existing files — move them aside first
 local overrides (untracked)
 ===========================
 
-- `~/.zshrc.local` — sourced at the end of `.zshrc`
-- `~/.gitconfig.local` — included by `.gitconfig`. **Required** on each machine:
-  git refuses to commit until it exists (`user.useConfigOnly`), e.g.
+- `~/.zshrc.local` — sourced by `.zshrc`
+- `~/.gitconfig` — read after `~/.config/git/config`, and where
+  `git config --global` writes. **Required**: git refuses to commit until
+  `user.email` is set (`user.useConfigOnly`), e.g.
 
       [user]
           email = simon@example.com
