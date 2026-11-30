@@ -1,14 +1,16 @@
 # ~/.zprofile: login-shell environment. Kept small; interactive stuff goes in ~/.zshrc.
 
-# Homebrew (macOS — no-op on Arch).
-# Static equivalent of `eval "$(brew shellenv)"`, which costs ~40ms.
-if [ -d /opt/homebrew/bin ]; then
-    export HOMEBREW_PREFIX="/opt/homebrew"
-    export HOMEBREW_CELLAR="/opt/homebrew/Cellar"
-    export HOMEBREW_REPOSITORY="/opt/homebrew"
-    export INFOPATH="/opt/homebrew/share/info:${INFOPATH:-}"
-    path=(/opt/homebrew/bin /opt/homebrew/sbin $path)
-fi
+# Homebrew (macOS and Debian — no-op on Arch).
+# Static subset of `eval "$(brew shellenv)"`, which costs ~40ms.
+for prefix in /opt/homebrew /home/linuxbrew/.linuxbrew; do
+    if [ -d "$prefix/bin" ]; then
+        export HOMEBREW_PREFIX="$prefix"
+        export INFOPATH="$prefix/share/info:${INFOPATH:-}"
+        path=("$prefix/bin" "$prefix/sbin" $path)
+        break
+    fi
+done
+unset prefix
 
 # Personal bins. typeset -U dedupes PATH entries.
 # PNPM_HOME is also read by pnpm itself to locate the global bin dir.

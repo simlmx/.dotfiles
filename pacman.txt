@@ -1,0 +1,14 @@
+fd
+fzf
+git
+git-lfs
+github-cli
+htop
+neovim
+ripgrep
+starship
+stow
+tmux
+zsh
+zsh-autosuggestions
+zsh-syntax-highlighting

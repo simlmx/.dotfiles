@@ -67,7 +67,7 @@ if command -v fnm >/dev/null; then
     eval "$(fnm env --use-on-cd)"
 fi
 
-# --- plugins (brew on macOS, pacman on Arch) ---
+# --- plugins (brew on macOS/Debian, pacman on Arch) ---
 # NB: syntax-highlighting wants to be sourced last
 for plugin in zsh-autosuggestions zsh-syntax-highlighting; do
     for dir in "$HOMEBREW_PREFIX/share" /usr/share/zsh/plugins; do

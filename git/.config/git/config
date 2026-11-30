@@ -1,10 +1,10 @@
+# Machine-specific settings go in ~/.gitconfig (untracked): git reads it after
+# this file, so it wins, and `git config --global` writes there.
 [user]
   name = Simon Lemieux
-  # email and signingkey are machine-specific: set them in ~/.gitconfig.local.
+  # email and signingkey are machine-specific.
   # useConfigOnly makes git error out instead of guessing an identity.
   useConfigOnly = true
-[core]
-  excludesFile = ~/.gitignore_global
 [alias]
   st = status
   graph = log --graph --pretty=format:'%Cred%h%Creset %s %Cgreen(%cr) %C(bold blue)<%an>%Creset%C(yellow)%d' --abbrev-commit --date=relative
@@ -31,6 +31,8 @@
 # push over ssh even when a repo was cloned via https
 [url "git@github.com:"]
   pushInsteadOf = https://github.com/
-# machine-specific: email, signingkey, plus any overrides (included last, so it wins)
-[include]
-  path = ~/.gitconfig.local
+[filter "lfs"]
+  clean = git-lfs clean -- %f
+  smudge = git-lfs smudge -- %f
+  process = git-lfs filter-process
+  required = true
